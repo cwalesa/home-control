@@ -498,6 +498,9 @@ function drawForm() {
       try { await api('saveToken', { token: token.value }); token.value = ''; await refresh(); drawForm(); }
       catch (e) { msg.textContent = e.message; msg.className = 'hint bad'; save.disabled = false; }
     } } }, 'Connect Alexa');
+    // Pasting is enough. Enter works too.
+    token.onpaste = () => setTimeout(() => save.click(), 50);
+    token.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); save.click(); } };
     const used = el('p', { className: 'hint' });
     if (home.alexaReady) api('usage').then(u => { used.textContent = u.limit ? 'Alexa requests this month: ' + u.used + ' of ' + u.limit + '.' : ''; }).catch(() => {});
     const change = el('div', { hidden: home.alexaReady }, token, save);
