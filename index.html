@@ -41,7 +41,7 @@ h2{font:600 22px/1.2 var(--round);margin-bottom:6px}
 .top{display:flex;align-items:center;gap:4px;margin-right:-10px}
 .top h2{flex:1;margin:0}
 .top button{min-height:44px;padding:0 10px;font-weight:600}
-#air .top{padding:10px 20px 4px}
+#air .top{padding:10px 10px 4px 20px;margin-right:0}
 .top [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
 #scenes{display:grid;gap:10px;padding:0 20px}
 .scene{display:flex;align-items:center;gap:16px;width:100%;min-height:86px;text-align:left;background:var(--pill);border-radius:20px;padding:14px 18px;transition:background-color .15s}
@@ -108,7 +108,7 @@ ol{padding-left:1.3em;margin:10px 0}li{margin:6px 0}
 [hidden]{display:none!important}
 @media(min-width:800px){
   body>.wrap{display:grid;grid-template-columns:minmax(360px,44%) 1fr;min-height:100vh}
-  #air{position:sticky;top:0;height:100vh;overflow-y:auto}
+  #air{position:sticky;top:0;height:100vh;overflow:hidden auto}
   main{max-width:640px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
